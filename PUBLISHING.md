@@ -1,6 +1,6 @@
 # 首次发布到 GitHub / Gitee 指南
 
-本仓库已完成 `git init` 与首个版本提交（Tag `v1.0.1`），默认分支 `main`。由于本机没有 GitHub/Gitee 登录凭据，远程仓库需要你在有权限的机器上执行最后一步推送。
+本仓库已发布到 GitHub：<https://github.com/yangyijun-cmd/gta6-zh-voice>（Tag `v1.0.1`，默认分支 `main`）。本文件保留为后续版本发布与 Release 附件上传的维护指南。
 
 ## 1. 在 GitHub 创建空仓库
 
@@ -24,15 +24,15 @@ git push origin --tags
 
 > 如果使用 Gitee，把地址换成 `https://gitee.com/<你的用户名>/gta6-zh-voice.git` 即可，命令相同。
 
-## 3. 修改 Issue 模板里的链接
+## 3. Issue 模板链接
 
-创建仓库后，把 `.github/ISSUE_TEMPLATE/config.yml` 中的：
+`.github/ISSUE_TEMPLATE/config.yml` 已指向：
 
 ```text
-https://github.com/gta6-zh-voice/gta6-zh-voice/blob/main/...
+https://github.com/yangyijun-cmd/gta6-zh-voice/blob/main/...
 ```
 
-替换成你实际的 `https://github.com/<你的用户名>/gta6-zh-voice/blob/main/...`，然后：
+如果仓库未来改名或转移，把其中的 `yangyijun-cmd/gta6-zh-voice` 替换为新的 `<owner>/<repo>` 即可：
 
 ```bash
 git add .github/ISSUE_TEMPLATE/config.yml
