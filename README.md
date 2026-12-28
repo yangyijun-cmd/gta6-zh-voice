@@ -55,13 +55,6 @@
 
 ## 🚀 快速开始
 
-### 前置条件
-
-- 正版 **GTA6 PC 版**（游戏目录内存在 `pack\story000\story000.rpf`）
-- **VODKA / Americas Launcher** 运行环境（`%LOCALAPPDATA%\vodka\mods` 已生成）
-- **protagonist-swap.dll** 注入宿主模组（本插件不包含它，也不修改它）
-- Windows 10 / 11，PowerShell 5.1 及以上
-
 ### 1. 下载分享包
 
 从本仓库的 **Releases** 下载 `GTA6-zh-voice_v1.0.1_community.zip`（约 1.0 GB），解压到任意英文/中文目录。  
