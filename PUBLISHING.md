@@ -54,7 +54,7 @@ release\GTA6中文语音插件_v1.0.1_社区分享版.zip
 2. Release title：`GTA6 中文语音插件 v1.0.1 社区分享版`；
 3. 描述：粘贴 `release/发布说明_v1.0.1.md` 内容；
 4. 上传附件：
-   - `GTA6中文语音插件_v1.0.1_社区分享版.zip`
+   - 本地打包的 `GTA6中文语音插件_v1.0.1_社区分享版.zip`（GitHub Release 附件名使用 ASCII：`GTA6-zh-voice_v1.0.1_community.zip`）
    - `SHA256SUMS.txt`（可把根目录 `release/SHA256SUMS.txt` 或分享包内的校验文件一并上传）
 5. 点击 **Publish release**。
 

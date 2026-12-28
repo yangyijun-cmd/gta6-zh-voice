@@ -86,7 +86,7 @@ git tag -a v1.0.1 -m "v1.0.1 社区分享版"
 git push origin main --tags
 ```
 
-6. 在 GitHub/Gitee Releases 上传 `GTA6中文语音插件_v1.0.1_社区分享版.zip` 与 `SHA256SUMS.txt`。
+6. 在 GitHub/Gitee Releases 上传本地打包的 `GTA6中文语音插件_v1.0.1_社区分享版.zip` 与 `SHA256SUMS.txt`；GitHub Release 附件名请使用 ASCII：`GTA6-zh-voice_v1.0.1_community.zip`。
 
 ## 许可约定
 
