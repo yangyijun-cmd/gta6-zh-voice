@@ -1,0 +1,68 @@
+name: 🐞 Bug 反馈
+description: 安装失败、日志异常、游戏内无声/原声、崩溃、音色错配等
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请确认已阅读 `docs/常见问题.md` 与 `docs/安装指南.md`。
+        **请勿上传 `story000.rpf`、`audio.rpf`、游戏本体或任何付费内容。**
+  - type: input
+    id: version
+    attributes:
+      label: 插件版本 / pack_id
+      placeholder: "例如 v1.0.1 / pack_id 4d6c94b0"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 问题类型
+      options:
+        - 安装器 / 卸载 / 门控
+        - 游戏内没有替换（仍播英文）
+        - 游戏崩溃或卡死
+        - 音色错配 / 同角色多声
+        - 台词内容 / 翻译问题
+        - 中英文混播
+        - 文档 / 仓库问题
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: desc
+    attributes:
+      label: 问题描述与复现步骤
+      placeholder: "发生了什么？如何复现？期望结果是什么？"
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: vicki-voice.log 相关日志
+      description: 请粘贴日志关键行，并先删除个人路径等隐私信息。
+      render: text
+    validations:
+      required: false
+  - type: input
+    id: env
+    attributes:
+      label: 系统 / PowerShell / 游戏版本
+      placeholder: "Windows 11 23H2 / PowerShell 5.1 / GTA6 v1.0.2.1"
+    validations:
+      required: false
+  - type: textarea
+    id: ini
+    attributes:
+      label: vicki-voice.ini 关键行
+      placeholder: "pack / archive / dry_run / enabled（不要贴无关隐私）"
+      render: ini
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我已确认没有上传游戏本体文件或隐私信息
+          required: true

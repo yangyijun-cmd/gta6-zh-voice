@@ -1,0 +1,65 @@
+name: Validate repository
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check PowerShell syntax
+        shell: pwsh
+        run: |
+          $failed = $false
+          $files = Get-ChildItem -Recurse -File -Include *.ps1
+          foreach ($f in $files) {
+            $tokens = $null; $errs = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$tokens, [ref]$errs) | Out-Null
+            if ($errs.Count -gt 0) {
+              $failed = $true
+              $errs | ForEach-Object { Write-Error "$($f.FullName): $($_.Message)" }
+            } else {
+              Write-Host "OK $($f.FullName.Substring((Get-Location).Path.Length + 1))"
+            }
+          }
+          if ($failed) { exit 1 }
+
+      - name: Check JSON files
+        shell: pwsh
+        run: |
+          $failed = $false
+          foreach ($f in Get-ChildItem -Recurse -File -Include *.json) {
+            try {
+              Get-Content -LiteralPath $f.FullName -Raw -Encoding UTF8 | ConvertFrom-Json | Out-Null
+              Write-Host "OK $($f.Name)"
+            } catch {
+              $failed = $true
+              Write-Error "Invalid JSON: $($f.FullName): $_"
+            }
+          }
+          if ($failed) { exit 1 }
+
+      - name: Ensure no large binary / game files tracked
+        shell: pwsh
+        run: |
+          $bad = git ls-files | Where-Object { $_ -match '\.(pack|rpf|zip|7z|rar|exe|dll)$' }
+          if ($bad) {
+            Write-Error "以下大文件/二进制不应提交到仓库：`n$bad"
+            exit 1
+          }
+          Write-Host "OK: no forbidden binary tracked"
+
+      - name: Validate manifest & version consistency
+        shell: pwsh
+        run: |
+          $ver = Get-Content plugin/version.json -Raw -Encoding UTF8 | ConvertFrom-Json
+          $man = Get-Content "release/manifest_$($ver.release_tag).json" -Raw -Encoding UTF8 | ConvertFrom-Json
+          if ($ver.pack.pack_id -ne $man.pack.pack_id) { throw "pack_id mismatch" }
+          if ($ver.pack.sha256 -ne $man.pack.sha256) { throw "sha256 mismatch" }
+          if ($ver.pack.size_bytes -ne $man.pack.size_bytes) { throw "size mismatch" }
+          Write-Host "OK: version.json matches manifest"

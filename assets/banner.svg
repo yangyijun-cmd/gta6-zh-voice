@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="GTA6 中文语音插件">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#090b1a"/>
+      <stop offset="0.55" stop-color="#151033"/>
+      <stop offset="1" stop-color="#2a0b38"/>
+    </linearGradient>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff3d8b"/>
+      <stop offset="0.5" stop-color="#ffd166"/>
+      <stop offset="1" stop-color="#36d6ff"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="320" rx="24" fill="url(#bg)"/>
+  <g opacity="0.18" stroke="#36d6ff" stroke-width="1">
+    <path d="M0 250 L1200 190"/><path d="M0 280 L1200 220"/><path d="M0 310 L1200 250"/>
+    <path d="M80 0 L180 320"/><path d="M180 0 L280 320"/><path d="M1000 0 L1100 320"/>
+  </g>
+  <circle cx="1070" cy="70" r="90" fill="#ff3d8b" opacity="0.16"/>
+  <circle cx="1120" cy="250" r="130" fill="#36d6ff" opacity="0.10"/>
+  <rect x="48" y="40" width="10" height="240" rx="5" fill="url(#neon)"/>
+  <text x="86" y="104" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="30" fill="#36d6ff" letter-spacing="4">COMMUNITY VOICE MOD · v1.0.1</text>
+  <text x="82" y="176" font-family="'Microsoft YaHei', 'PingFang SC', 'Arial Black', sans-serif" font-size="68" font-weight="900" fill="#ffffff" filter="url(#glow)">GTA6 中文语音插件</text>
+  <text x="86" y="232" font-family="'Microsoft YaHei', 'PingFang SC', monospace" font-size="28" fill="#ffffff" opacity="0.86">zh-voice · 49,800 句中文配音 · 主线 P0+P1 完成 · 角色锁声</text>
+  <text x="86" y="286" font-family="monospace" font-size="22" fill="#ffd166">pack_id 4d6c94b0 · 28.8% coverage · open community repo</text>
+</svg>

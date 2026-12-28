@@ -1,0 +1,38 @@
+# 大文件 / 游戏文件 / 构建产物（不进 Git）
+*.pack
+*.rpf
+*.zip
+*.7z
+*.rar
+*.bundle
+*.exe
+*.dll
+*.bin
+*.wav
+*.mp3
+*.log
+*.tmp
+!samples/*.mp3
+
+# 本地环境
+venv/
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+build/
+release/*_社区分享版/
+release/*.zip
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 临时文件
+*.bak
+*.old
+_zhvoice_backup/

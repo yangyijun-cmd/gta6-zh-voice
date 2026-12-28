@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 安装指南
+    url: https://github.com/gta6-zh-voice/gta6-zh-voice/blob/main/docs/安装指南.md
+    about: 首次安装、自动探测 story000.rpf、日志校验与卸载说明
+  - name: ❓ 常见问题
+    url: https://github.com/gta6-zh-voice/gta6-zh-voice/blob/main/docs/常见问题.md
+    about: 先看看 FAQ 是否已覆盖你的问题

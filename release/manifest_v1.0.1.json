@@ -1,0 +1,98 @@
+{
+  "release": "v1.0.1_社区分享版",
+  "release_tag": "v1.0.1",
+  "channel": "community",
+  "release_date": "2026-12-28",
+  "pack_built_at": "2026-12-28 19:14:26",
+  "pack": {
+    "file": "zh-voice.pack",
+    "format": "VVPK v1.0",
+    "pack_id": "4d6c94b0",
+    "size_bytes": 1052030976,
+    "blob_bytes": 1049438208,
+    "lines": 49800,
+    "ranges": 49800,
+    "guards": 64,
+    "sha256": "A882745A8E8CA8E19702072FFDA3ECB16F2D3D8E84062ED1DA453B171EFF149A",
+    "sha256_16": "a882745a8e8ca8e1"
+  },
+  "contents": {
+    "base_v4": 57,
+    "p0_main_mcs": 276,
+    "p1_main_core": 39661,
+    "main_story_fitted": 39937,
+    "p2_side_fitted": 3511,
+    "p3_other_fitted": 6295,
+    "auto_fitted_total": 49743,
+    "total_in_pack": 49800,
+    "total_lines_full_store": 172861,
+    "covered_lines": 49800,
+    "coverage_pct": 28.809
+  },
+  "main_story": {
+    "total_p0_p1": 42234,
+    "fitted": 39937,
+    "fitted_pct": 94.56,
+    "pending": 0,
+    "skipped": 1811,
+    "rejected": 486,
+    "not_fitted_total": 2297,
+    "skip_reasons": {
+      "llm_skip": 1177,
+      "fit_overflow_passthrough": 542,
+      "asr_no_speech": 71,
+      "census_short_or_silent": 18,
+      "llm_empty_zh": 3
+    }
+  },
+  "queue": {
+    "total_lines_full_store": 172861,
+    "statuses_auto_queue": {
+      "fitted": 49743,
+      "directed": 2813,
+      "asr": 130,
+      "pending": 117375,
+      "skipped": 2204,
+      "rejected": 539
+    }
+  },
+  "verification": {
+    "command": "build_vvpk.py verify --pack zh-voice.pack --archive story000.rpf",
+    "result": "DEEP VERIFY OK",
+    "ok_line": "OK zh-voice.pack: v1.0 pack_id=4d6c94b0 lines=49800 ranges=49800 guards=64 blob=1049438208 size=1052030976",
+    "guard_ok": "64/64",
+    "ranges_original_crc_ok": "49800/49800",
+    "replaced_payload_differs": "49800/49800",
+    "identical_payload": 0,
+    "archive_size_bytes": 20022508672,
+    "verified_at": "2026-12-28"
+  },
+  "changes_in_release": [
+    "基于 v1.0 主线完整版之后的 49,800 句最新配音包（新增 1,438 句，含 P2/P3 增量与开场修复）",
+    "修复开场字谜场景 3 句 Lucia 声线标签：31aafd000_01、31ab0a000_01、31ab1c000_00（girl2 → lucia）",
+    "社区版安装器 v3：自动探测 story000.rpf、VVPK 头校验、pack_id 显示、-ModsDir/-PackPath/-NoSwap/-Interactive",
+    "新增一键安装/卸载 bat、发布包校验脚本、社区仓库与文档"
+  ],
+  "install": {
+    "target_pack": "%LOCALAPPDATA%\\vodka\\mods\\zh-voice.pack",
+    "target_ini": "%LOCALAPPDATA%\\vodka\\mods\\vicki-voice.ini",
+    "gate_ini": "%LOCALAPPDATA%\\vodka\\mods\\protagonist-swap.ini",
+    "gate_required": {
+      "mod": "on",
+      "vicki_voice": "on",
+      "lucia": "vicki",
+      "lucia_look": "0"
+    },
+    "dry_run": 0,
+    "requires": [
+      "GTA6 PC 版 story000.rpf",
+      "VODKA / Americas Launcher",
+      "protagonist-swap.dll 宿主模组"
+    ]
+  },
+  "license": {
+    "code": "MIT",
+    "content_and_pack": "CC-BY-NC-SA-4.0"
+  },
+  "disclaimer": "非官方社区项目，与 Rockstar Games / Take-Two Interactive 无关联；不包含任何游戏本体文件；仅供学习交流、禁止商业用途。"
+}

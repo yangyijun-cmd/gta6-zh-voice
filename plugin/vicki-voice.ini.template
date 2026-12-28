@@ -1,0 +1,42 @@
+; ============================================================
+; GTA6 中文语音插件（zh-voice）· 注入模块配置文件 v1
+; 安装脚本会把它写入：%LOCALAPPDATA%\vodka\mods\vicki-voice.ini
+; 注入模块（内置于 protagonist-swap.dll）启动时读取一次，改完需重启游戏。
+; ============================================================
+
+; 总开关：0 = 只写一行日志后什么都不做
+enabled=1
+
+; 1 = 只做匹配 + CRC 校验 + 打日志，不真正改写读取缓冲（强烈建议首次先 dry_run=1 看日志）
+dry_run=1
+
+; 挂钩点：H1 = 游戏内 ReadFile 槽位；H2 = vodka.exe 的 NtReadFile 导入槽
+hook_h1=1
+hook_h2=1
+hook_h4=0
+
+; 日志详细程度 1~3
+log_level=2
+log_reads=1
+
+; 拼接前是否对原字节做 CRC32 校验
+verify=1
+partial=1
+verify_ranges=1
+
+; 配音包路径（相对于本 ini 所在目录）
+pack=zh-voice.pack
+pack_load=map
+verify_pack_blob=1
+
+; 本机 GTA6 的 story000.rpf 路径（安装脚本会自动探测并填入；也可手动修改后用 -Archive 重装）
+archive=
+
+; audio.rpf 路径：留空 = 只统计不替换；填了 path 且在下面给了 audio_pack 才会替换 audio.rpf 的语音 AWC
+audio_archive=
+; 可选：audio.rpf 的第二配音包（试点 6 条）。留空或文件不存在 = 关闭 audio 替换，只统计
+audio_pack=
+
+; 统计输出周期（秒）
+summary_secs=30
+total_secs=300
