@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <a href="#-快速开始"><img alt="版本" src="https://img.shields.io/badge/版本-v1.0.1_社区分享版-ff3d8b"></a>
-  <img alt="进包台词" src="https://img.shields.io/badge/进包台词-49,800_句-36d6ff">
-  <img alt="全库覆盖率" src="https://img.shields.io/badge/全库覆盖-28.8%25-ffd166">
-  <img alt="pack_id" src="https://img.shields.io/badge/pack_id-4d6c94b0-8b5cf6">
+  <a href="#-快速开始"><img alt="版本" src="https://img.shields.io/badge/版本-v1.1.0_免费公开版-ff3d8b"></a>
+  <img alt="进包台词" src="https://img.shields.io/badge/进包台词-110,125_句-36d6ff">
+  <img alt="全库覆盖率" src="https://img.shields.io/badge/全库覆盖-63.7%25-ffd166">
+  <img alt="pack_id" src="https://img.shields.io/badge/pack_id-a6e30874-8b5cf6">
   <img alt="许可" src="https://img.shields.io/badge/许可-MIT_%2B_CC_BY--NC--SA_4.0-22c55e">
 </p>
 
@@ -29,20 +29,21 @@
 
 | 项目 | 数值 |
 |---|---:|
-| 发布版本 | **v1.0.1 社区分享版** |
+| 发布版本 | **v1.1.0 免费公开版** |
 | 配音包 | `zh-voice.pack`（VVPK v1.0） |
-| 进包台词 | **49,800 句**（57 句基础包 + 49,743 句自动批） |
+| 进包台词 | **110,125 句**（57 句基础包 + 110,068 句自动批） |
 | 全库台词 | 172,861 句 |
-| 全库覆盖率 | **28.8%** |
+| 全库覆盖率 | **63.7%**（按台词；按音频时长 57.9%，77.53 / 133.95 小时） |
 | 主线 P0 + P1 | 39,937 / 42,234（**94.6%**，待处理 0） |
-| 主线周边 P2 | 3,511（剩余 12,832 待处理） |
-| 其他 P3 | 6,295（剩余 106,173 待处理） |
-| 配音包大小 | 1,052,030,976 字节（约 980 MiB） |
-| `pack_id` | `4d6c94b0` |
-| 构建时间 | 2026-12-28 19:14:26 |
-| SHA-256 | `A882745A8E8CA8E19702072FFDA3ECB16F2D3D8E84062ED1DA453B171EFF149A` |
+| 主线周边 P2 | 16,039 / 16,607（**96.6%**，待处理 0） |
+| 其他 P3 | 54,092 / 113,963（**47.5%**，待处理 57,301） |
+| 配音包大小 | 2,314,905,600 字节（约 2.16 GiB） |
+| 压缩分享包 | `GTA6-zh-voice_v1.1.0_community.7z`（1,773,040,280 字节，约 1.65 GiB，LZMA2 极限无损压缩） |
+| `pack_id` | `a6e30874` |
+| 构建时间 | 2026-12-29 20:15:48 |
+| SHA-256 | `CFF9F7D35A859F3BDBDB61507530003F9A034EE9C7F831AA9ACD0DEA034B4655` |
 
-> 主线 P0 + P1 剩余 2,297 句未进包：`skipped` 1,811 句（无台词/纯音效/槽位装不下等）+ `rejected` 486 句（自动校验未通过，保留原声）。
+> 主线 P0 + P1 剩余 2,297 句未进包：`skipped` 1,811 句（无台词/纯音效/槽位装不下等）+ `rejected` 486 句（自动校验未通过，保留原声）。主线周边 P2 已全部处理完（待处理 0），P3 仍余 57,301 句待处理。
 
 ## 🎧 试听
 
@@ -57,8 +58,10 @@
 
 ### 1. 下载分享包
 
-从本仓库的 **Releases** 下载 `GTA6-zh-voice_v1.0.1_community.zip`（约 1.0 GB），解压到任意英文/中文目录。  
-> 为什么仓库里没有 `zh-voice.pack`？GitHub 单文件限制 100 MB，且 1 GB 二进制不适合进 Git 历史；仓库只保存安装器、文档和打包脚本，配音包通过 Release 附件分发。
+从本仓库的 **Releases** 下载 `GTA6-zh-voice_v1.1.0_community.7z`（1,773,040,280 字节，约 1.65 GiB），用 7-Zip / WinRAR（或支持 7z 的 Windows 11）解压到任意英文/中文目录。
+
+> 校验压缩包 SHA-256：`8F91E9D360F1812F0BAE494EA4F2B09333BAF57AC920EC833B938FE9F97454EC`。
+> 为什么仓库里没有 `zh-voice.pack`？原始配音包已达 2.16 GiB，超过 GitHub 单文件 100 MB 和 Release 单附件 2 GB 限制，也不适合进入 Git 历史。因此发布包使用 **7-Zip LZMA2 极限无损压缩**（512 MB 字典 + solid 模式）压到 1.65 GiB 单附件分发；仓库只保存安装器、文档和打包脚本。
 
 解压后目录应包含：
 
@@ -70,7 +73,7 @@ vicki-voice.ini.template
 一键安装.bat
 一键卸载.bat
 发布说明.md
-manifest_v1.0.1.json
+manifest_v1.1.0.json
 SHA256SUMS.txt
 samples/
 ```
@@ -81,7 +84,7 @@ samples/
 powershell -ExecutionPolicy Bypass -File .\verify-package.ps1
 # 或者手动核对
 Get-FileHash .\zh-voice.pack -Algorithm SHA256
-# 应为：A882745A8E8CA8E19702072FFDA3ECB16F2D3D8E84062ED1DA453B171EFF149A
+# 应为：CFF9F7D35A859F3BDBDB61507530003F9A034EE9C7F831AA9ACD0DEA034B4655
 ```
 
 ### 3. 安装
@@ -121,10 +124,10 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 期望看到类似：
 
 ```text
-PACK ... zh-voice.pack v1.0 id 4d6c94b0 lines 49800 ranges 49800 guards 64 ...
+PACK ... zh-voice.pack v1.0 id a6e30874 lines 110125 ranges 110125 guards 64 ...
 PACK blob crc ok
 GUARD 64/64 CRC ok
-RANGES 49800/49800 original CRC ok
+RANGES 110125/110125 original CRC ok
 STATE ARMED
 GATE ON
 SPLICE ...
@@ -170,9 +173,9 @@ gta6-zh-voice/
 
 ## 🧭 已知问题与路线图
 
-- 当前主线 P0/P1 已跑完，P2/P3 仍在持续补全；当前全库覆盖率 28.8%。
+- 当前主线 P0/P1/P2 已处理完（待处理 0），P3 仍在持续补全；当前全库覆盖率 **63.7%**（按音频时长 57.9%），P3 仍余 57,301 句待处理。
 - 少量场景存在自动导演说话人标签误分配（如 `girl2` 与 `lucia`、`mia` 与 `lucia`），部分台词会出现同角色换声线；开场已修复 3 句，后续将做场景级复核。
-- 1,076 句存在部分 run 回退原声（槽位不足时 `overflow_passthrough`），会出现中文与原英文混播。
+- 部分台词因槽位不足触发 `overflow_passthrough`，会出现中文与原英文混播；主线 P0+P1 有 542 句整句回退原声（保留原声），另有部分已进包台词存在片段回退。
 - 需要 `protagonist-swap.dll` 宿主模组；未安装宿主时无法启用语音替换。
 - 游戏更新后 `story000.rpf` 结构可能变化，需要重新验证并更新配音包。
 

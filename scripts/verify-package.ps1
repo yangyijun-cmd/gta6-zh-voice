@@ -3,7 +3,7 @@
 #
 # 用法：
 #   powershell -ExecutionPolicy Bypass -File .\verify-package.ps1
-#   powershell -ExecutionPolicy Bypass -File .\verify-package.ps1 -Dir "D:\...\v1.0.1_社区分享版"
+#   powershell -ExecutionPolicy Bypass -File .\verify-package.ps1 -Dir "D:\...\v1.1.0_社区分享版"
 #
 # 检查：
 #   - SHA256SUMS.txt 内所有文件哈希

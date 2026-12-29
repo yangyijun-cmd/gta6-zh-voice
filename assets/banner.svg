@@ -23,8 +23,8 @@
   <circle cx="1070" cy="70" r="90" fill="#ff3d8b" opacity="0.16"/>
   <circle cx="1120" cy="250" r="130" fill="#36d6ff" opacity="0.10"/>
   <rect x="48" y="40" width="10" height="240" rx="5" fill="url(#neon)"/>
-  <text x="86" y="104" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="30" fill="#36d6ff" letter-spacing="4">COMMUNITY VOICE MOD · v1.0.1</text>
+  <text x="86" y="104" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="30" fill="#36d6ff" letter-spacing="4">COMMUNITY VOICE MOD · v1.1.0</text>
   <text x="82" y="176" font-family="'Microsoft YaHei', 'PingFang SC', 'Arial Black', sans-serif" font-size="68" font-weight="900" fill="#ffffff" filter="url(#glow)">GTA6 中文语音插件</text>
-  <text x="86" y="232" font-family="'Microsoft YaHei', 'PingFang SC', monospace" font-size="28" fill="#ffffff" opacity="0.86">zh-voice · 49,800 句中文配音 · 主线 P0+P1 完成 · 角色锁声</text>
-  <text x="86" y="286" font-family="monospace" font-size="22" fill="#ffd166">pack_id 4d6c94b0 · 28.8% coverage · open community repo</text>
+  <text x="86" y="232" font-family="'Microsoft YaHei', 'PingFang SC', monospace" font-size="28" fill="#ffffff" opacity="0.86">zh-voice · 110,125 句中文配音 · 主线 P0+P1 94.6% · 角色锁声</text>
+  <text x="86" y="286" font-family="monospace" font-size="22" fill="#ffd166">pack_id a6e30874 · 63.7% coverage · free community repo</text>
 </svg>

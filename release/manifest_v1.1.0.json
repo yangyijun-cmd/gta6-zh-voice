@@ -1,0 +1,115 @@
+{
+  "release": "v1.1.0_免费公开版",
+  "release_tag": "v1.1.0",
+  "channel": "community",
+  "release_date": "2026-12-29",
+  "pack_built_at": "2026-12-29 20:15:48",
+  "pack": {
+    "file": "zh-voice.pack",
+    "format": "VVPK v1.0",
+    "pack_id": "a6e30874",
+    "size_bytes": 2314905600,
+    "blob_bytes": 2309175296,
+    "lines": 110125,
+    "ranges": 110125,
+    "guards": 64,
+    "sha256": "CFF9F7D35A859F3BDBDB61507530003F9A034EE9C7F831AA9ACD0DEA034B4655",
+    "sha256_16": "cff9f7d35a859f3b"
+  },
+  "contents": {
+    "base_v4": 57,
+    "p0_main_mcs": 276,
+    "p1_main_core": 39661,
+    "main_story_fitted": 39937,
+    "main_story_total": 42234,
+    "main_story_pct": 94.56,
+    "p2_side_fitted": 16039,
+    "p2_side_total": 16607,
+    "p2_side_pct": 96.58,
+    "p3_other_fitted": 54092,
+    "p3_other_total": 113963,
+    "p3_other_pct": 47.46,
+    "auto_fitted_total": 110068,
+    "total_in_pack": 110125,
+    "total_lines_full_store": 172861,
+    "covered_lines": 110125,
+    "coverage_pct": 63.707,
+    "audio_covered_hours": 77.53,
+    "audio_total_hours": 133.95,
+    "audio_coverage_pct": 57.881
+  },
+  "main_story": {
+    "total_p0_p1": 42234,
+    "fitted": 39937,
+    "fitted_pct": 94.56,
+    "pending": 0,
+    "skipped": 1811,
+    "rejected": 486,
+    "not_fitted_total": 2297,
+    "skip_reasons": {
+      "llm_skip": 1177,
+      "fit_overflow_passthrough": 542,
+      "asr_no_speech": 71,
+      "census_short_or_silent": 18,
+      "llm_empty_zh": 3
+    }
+  },
+  "queue": {
+    "total_lines_full_store": 172861,
+    "statuses_auto_queue": {
+      "fitted": 110068,
+      "directed": 1483,
+      "asr": 93,
+      "pending": 55725,
+      "skipped": 4408,
+      "rejected": 887,
+      "fit_failed": 140
+    },
+    "p3_pending": 57301
+  },
+  "verification": {
+    "command": "build_vvpk.py verify --pack zh-voice.pack --archive story000.rpf",
+    "result": "DEEP VERIFY OK",
+    "ok_line": "OK zh-voice.pack: v1.0 pack_id=a6e30874 lines=110125 ranges=110125 guards=64 blob=2309175296 size=2314905600",
+    "guard_ok": "64/64",
+    "ranges_original_crc_ok": "110125/110125",
+    "replaced_payload_differs": "110125/110125",
+    "identical_payload": 0,
+    "archive_size_bytes": 20022508672,
+    "verified_at": "2026-12-29"
+  },
+  "distribution": {
+    "file": "GTA6-zh-voice_v1.1.0_community.7z",
+    "compression": "7z LZMA2 solid, dict=512m, fb=273, lc=4, lp=0, pb=2, lossless",
+    "compressed_ratio_approx": 0.766
+  },
+  "changes_in_release": [
+    "配音包更新到 110,125 句（较 v1.0.1 新增 60,325 句），全库台词覆盖率 28.8% → 63.7%",
+    "主线周边 P2 已处理完：16,039 / 16,607（96.58%，待处理 0）",
+    "其他 P3 覆盖 54,092 / 113,963（47.46%），仍余 57,301 句待处理",
+    "主线 P0+P1 保持 39,937 / 42,234（94.56%，待处理 0）",
+    "发布包改为 7-Zip LZMA2 极限无损压缩（512MB 字典 + solid），将 2.31GB 原始包压到 2GB 以内单附件分发"
+  ],
+  "install": {
+    "target_pack": "%LOCALAPPDATA%\\vodka\\mods\\zh-voice.pack",
+    "target_ini": "%LOCALAPPDATA%\\vodka\\mods\\vicki-voice.ini",
+    "gate_ini": "%LOCALAPPDATA%\\vodka\\mods\\protagonist-swap.ini",
+    "gate_required": {
+      "mod": "on",
+      "vicki_voice": "on",
+      "lucia": "vicki",
+      "lucia_look": "0"
+    },
+    "dry_run": 0,
+    "requires": [
+      "GTA6 PC 版 story000.rpf",
+      "VODKA / Americas Launcher",
+      "protagonist-swap.dll 宿主模组"
+    ]
+  },
+  "license": {
+    "code": "MIT",
+    "content_and_pack": "CC-BY-NC-SA-4.0"
+  },
+  "disclaimer": "非官方社区项目，与 Rockstar Games / Take-Two Interactive 无关联；不包含任何游戏本体文件；免费公开，仅供学习交流、禁止商业用途。"
+}

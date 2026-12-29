@@ -11,7 +11,7 @@ body:
     id: version
     attributes:
       label: 插件版本 / pack_id
-      placeholder: "例如 v1.0.1 / pack_id 4d6c94b0"
+      placeholder: "例如 v1.1.0 / pack_id a6e30874"
     validations:
       required: true
   - type: dropdown

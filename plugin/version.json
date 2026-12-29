@@ -1,21 +1,28 @@
 {
   "name": "gta6-zh-voice",
   "display_name": "GTA6 中文语音插件（zh-voice）",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "channel": "community",
-  "release_tag": "v1.0.1",
+  "release_tag": "v1.1.0",
   "pack": {
     "file": "zh-voice.pack",
     "format": "VVPK v1.0",
-    "pack_id": "4d6c94b0",
-    "lines": 49800,
-    "ranges": 49800,
+    "pack_id": "a6e30874",
+    "lines": 110125,
+    "ranges": 110125,
     "guards": 64,
-    "size_bytes": 1052030976,
-    "blob_bytes": 1049438208,
-    "sha256": "A882745A8E8CA8E19702072FFDA3ECB16F2D3D8E84062ED1DA453B171EFF149A"
+    "size_bytes": 2314905600,
+    "blob_bytes": 2309175296,
+    "sha256": "CFF9F7D35A859F3BDBDB61507530003F9A034EE9C7F831AA9ACD0DEA034B4655"
   },
-  "built_at": "2026-12-28 19:14:26",
+  "coverage": {
+    "total_lines": 172861,
+    "lines_pct": 63.707,
+    "audio_hours": 77.53,
+    "audio_total_hours": 133.95,
+    "audio_pct": 57.881
+  },
+  "built_at": "2026-12-29 20:15:48",
   "min_windows": "Windows 10 / 11",
   "requires": [
     "正版 GTA6 PC 版（含 pack\\story000\\story000.rpf）",

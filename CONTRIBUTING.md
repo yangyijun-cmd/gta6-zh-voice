@@ -76,17 +76,17 @@ powershell -ExecutionPolicy Bypass -File .\scripts\package-release.ps1 `
 4. 校验发布目录：
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\verify-package.ps1 -Dir "..\..\..\release\v1.0.1_社区分享版"
+powershell -ExecutionPolicy Bypass -File .\scripts\verify-package.ps1 -Dir "..\..\..\release\v1.1.0_社区分享版"
 ```
 
-5. 打 Tag 并上传 Release 附件（`zh-voice.pack` 或完整分享 zip 不上传进 Git 仓库）：
+5. 打 Tag 并上传 Release 附件（`zh-voice.pack` 或完整分享 7z 不上传进 Git 仓库）：
 
 ```bash
-git tag -a v1.0.1 -m "v1.0.1 社区分享版"
+git tag -a v1.1.0 -m "v1.1.0 免费公开版"
 git push origin main --tags
 ```
 
-6. 在 GitHub/Gitee Releases 上传本地打包的 `GTA6中文语音插件_v1.0.1_社区分享版.zip` 与 `SHA256SUMS.txt`；GitHub Release 附件名请使用 ASCII：`GTA6-zh-voice_v1.0.1_community.zip`。
+6. 在 GitHub/Gitee Releases 上传本地打包的 `GTA6-zh-voice_v1.1.0_community.7z` 与 `release/SHA256SUMS.txt`。
 
 ## 许可约定
 

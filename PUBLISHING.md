@@ -1,6 +1,6 @@
 # 首次发布到 GitHub / Gitee 指南
 
-本仓库已发布到 GitHub：<https://github.com/yangyijun-cmd/gta6-zh-voice>（Tag `v1.0.1`，默认分支 `main`）。本文件保留为后续版本发布与 Release 附件上传的维护指南。
+本仓库已发布到 GitHub：<https://github.com/yangyijun-cmd/gta6-zh-voice>（最新 Tag `v1.1.0`，默认分支 `main`）。本文件保留为后续版本发布与 Release 附件上传的维护指南。
 
 ## 1. 在 GitHub 创建空仓库
 
@@ -42,23 +42,23 @@ git push
 
 ## 4. 上传 Release 附件
 
-本机已生成分享包（位于主工程 `release/` 下）：
+本机生成的分享包（位于主工程 `release/` 下）：
 
 ```text
-release\GTA6中文语音插件_v1.0.1_社区分享版.zip
+release\GTA6-zh-voice_v1.1.0_community.7z
 ```
 
 在仓库页面 → **Releases** → **Draft a new release**：
 
-1. Choose a tag：选择 `v1.0.1`；
-2. Release title：`GTA6 中文语音插件 v1.0.1 社区分享版`；
-3. 描述：粘贴 `release/发布说明_v1.0.1.md` 内容；
+1. Choose a tag：选择 `v1.1.0`；
+2. Release title：`GTA6 中文语音插件 v1.1.0 免费公开版`；
+3. 描述：粘贴 `release/发布说明_v1.1.0.md` 内容；
 4. 上传附件：
-   - 本地打包的 `GTA6中文语音插件_v1.0.1_社区分享版.zip`（GitHub Release 附件名使用 ASCII：`GTA6-zh-voice_v1.0.1_community.zip`）
-   - `SHA256SUMS.txt`（可把根目录 `release/SHA256SUMS.txt` 或分享包内的校验文件一并上传）
+   - `GTA6-zh-voice_v1.1.0_community.7z`（7-Zip LZMA2 极限无损压缩，约 1.7 GB，单附件 < 2 GB）
+   - `release/SHA256SUMS.txt`（包含 `zh-voice.pack` 与 `.7z` 的 SHA-256）
 5. 点击 **Publish release**。
 
-> GitHub Release 单附件上限通常为 2 GB，1.0 GB 的 zip 可以正常上传；如果网络较慢，建议用有线网络或分卷压缩后上传。
+> GitHub Release 单附件上限通常为 2 GB；原始 `zh-voice.pack` 约 2.16 GiB，不能直接上传，因此统一用 7-Zip LZMA2 极限无损压缩（512 MB 字典 + solid 模式）压到 2 GB 以内再上传。
 
 ## 5. 发布后检查
 
@@ -69,14 +69,13 @@ release\GTA6中文语音插件_v1.0.1_社区分享版.zip
 
 ## 6. 可选：配置仓库信息
 
-- **About**：填写 `GTA6 中文语音替换 Mod · zh-voice · 49,800 句中文配音`；
+- **About**：填写 `GTA6 中文语音替换 Mod · zh-voice · 110,125 句中文配音（63.7%）`；
 - **Topics**：`gta6`、`mod`、`zh-cn`、`text-to-speech`、`voice-clone`、`game-mod`；
 - **License**：GitHub 识别根目录 `LICENSE`（MIT）；内容许可在 `LICENSE-CONTENT.md` 说明。
 
 ## 7. 本机已完成的 Git 操作
 
 - `git init -b main`
-- 仅提交轻量文件（`*.pack` / `*.zip` 被 `.gitignore` 排除）
-- 提交：`release: v1.0.1 社区分享版`
-- 标签：`v1.0.1`（附注标签）
+- 仅提交轻量文件（`*.pack` / `*.zip` / `*.7z` 被 `.gitignore` 排除）
+- 历史版本：`v1.0.1` 社区分享版；当前版本：`v1.1.0` 免费公开版（110,125 句，`pack_id a6e30874`）
 - 已生成主工程 `release\gta6-zh-voice-v1.0.1.bundle` 便于离线传输仓库历史（可选）

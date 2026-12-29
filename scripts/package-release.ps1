@@ -8,12 +8,15 @@
 # 作用：
 #   1. 校验 zh-voice.pack 的 SHA-256 与 plugin/version.json 一致
 #   2. 组装冻结发布目录 release/<版本>_社区分享版/
-#   3. 生成 SHA256SUMS.txt 并压缩为 release/GTA6中文语音插件_<版本>_社区分享版.zip
+#   3. 生成 SHA256SUMS.txt 并用 7-Zip LZMA2 极限无损压缩为
+#      release/GTA6-zh-voice_<版本>_community.7z（单附件 < 2GB）
 # ============================================================
 param(
     [string]$PackPath = '',
     [string]$Version = '',
     [string]$OutDir = '',
+    [string]$SevenZip = '',
+    [int]$Threads = 8,
     [switch]$SkipVerify
 )
 $ErrorActionPreference = 'Stop'
@@ -111,14 +114,36 @@ foreach ($f in $all) {
 }
 [System.IO.File]::WriteAllText((Join-Path $OutDir 'SHA256SUMS.txt'), ($sums -join "`n") + "`n", (New-Object System.Text.UTF8Encoding -ArgumentList $false))
 
-# 4) 打 zip（NoCompression 最快，配音包本身已压缩/加密不可再压）
-Add-Type -AssemblyName System.IO.Compression.FileSystem
-$zip = Join-Path $projectRoot "release\GTA6中文语音插件_${Version}_社区分享版.zip"
-if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip -Force }
-[System.IO.Compression.ZipFile]::CreateFromDirectory($OutDir, $zip, [System.IO.Compression.CompressionLevel]::NoCompression, $true)
-$zipHash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToUpperInvariant()
+# 4) 用 7-Zip LZMA2 极限无损压缩（2.3GB 原始包可压到 2GB 以内，适配 GitHub Release 单附件限制）
+if ([string]::IsNullOrWhiteSpace($SevenZip)) {
+    $candidates = @(
+        (Join-Path $env:ProgramFiles '7-Zip\7z.exe'),
+        (Join-Path ${env:ProgramFiles(x86)} '7-Zip\7z.exe'),
+        'C:\Program Files\7-Zip\7z.exe'
+    ) | Where-Object { $_ -and (Test-Path -LiteralPath $_) }
+    if ($candidates) { $SevenZip = $candidates[0] }
+    else {
+        $cmd = Get-Command 7z -ErrorAction SilentlyContinue
+        if ($cmd) { $SevenZip = $cmd.Source }
+    }
+}
+if ([string]::IsNullOrWhiteSpace($SevenZip) -or -not (Test-Path -LiteralPath $SevenZip)) {
+    throw '找不到 7-Zip（7z.exe）。请安装 7-Zip 或用 -SevenZip 指定 7z.exe 路径。'
+}
+$archive = Join-Path $projectRoot "release\GTA6-zh-voice_${Version}_community.7z"
+if (Test-Path -LiteralPath $archive) { Remove-Item -LiteralPath $archive -Force }
+$sevenArgs = @(
+    'a', '-t7z', $archive, $OutDir,
+    '-mx=9', '-ms=on',
+    '-m0=lzma2:d=512m:fb=273:lc=4:lp=0:pb=2',
+    "-mmt=$Threads",
+    '-bso0', '-bsp0'
+)
+& $SevenZip @sevenArgs
+if ($LASTEXITCODE -ne 0) { throw "7-Zip 压缩失败，退出码 $LASTEXITCODE" }
+$archiveHash = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToUpperInvariant()
 Write-Host ''
 Write-Host "发布目录：$OutDir"
-Write-Host "分享压缩包：$zip"
-Write-Host "  size=$((Get-Item -LiteralPath $zip).Length)  sha256=$zipHash"
+Write-Host "分享压缩包：$archive"
+Write-Host "  size=$((Get-Item -LiteralPath $archive).Length)  sha256=$archiveHash"
 Write-Host '完成。'
